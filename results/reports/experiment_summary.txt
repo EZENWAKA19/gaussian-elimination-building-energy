@@ -1,0 +1,61 @@
+PROJECT 01: GAUSSIAN ELIMINATION FOR BUILDING ENERGY ANALYSIS
+
+Research question:
+Can I use Gaussian elimination to solve the linear equations
+behind a multiple linear regression model and estimate the
+heating and cooling loads of buildings from their physical
+characteristics?
+
+Dataset:
+UCI Energy Efficiency dataset
+Total observations: 768
+Training observations: 614
+Test observations: 154
+
+Predictor features:
+X1, X3, X4, X5, X6, X7, X8
+
+Targets:
+Y1, Y2
+
+Model:
+Multiple linear regression using normal equations.
+Regression coefficients calculated with an independently
+implemented Gaussian elimination algorithm with partial pivoting.
+
+Coefficient matrix shape: (8, 2)
+
+TEST PERFORMANCE
+\nY1:\nMAE: 1.922561\nRMSE: 2.789422\nR2: 0.927018\n\nY2:\nMAE: 2.032379\nRMSE: 2.823562\nR2: 0.914114\n
+NUMERICAL AND EXPERIMENTAL FINDINGS
+
+1. The original design matrix contained an exact linear
+   dependency involving X2, X3 and X4.
+
+2. Removing X2 produced a full-column-rank design matrix.
+
+3. The custom Gaussian elimination solver passed all eight
+   unit tests.
+
+4. Both regression systems were solved successfully.
+
+5. Normal-equation verification produced a maximum absolute
+   residual of approximately 1.82e-12.
+
+6. Grouped residual diagnostics suggested increasing residual
+   variability at higher predicted loads, particularly for Y2.
+
+LIMITATIONS
+
+The dataset contains simulated building configurations.
+Results should not be interpreted as validation on real,
+occupied buildings.
+
+The models are linear and may not capture nonlinear
+relationships or changing residual variance.
+
+The evaluation uses one 80/20 random split with seed 42.
+Further validation would be useful.
+
+Implementation restriction:
+No scikit-learn estimators or regression utilities were used.
